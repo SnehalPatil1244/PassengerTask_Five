@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+
+            <app-passenger-count
+            [checkInCount]="checkInArr.length"
+            [totalCount]="PassArr.length"></app-passenger-count>
+
+            <div class="card">
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li *ngFor="let pass of PassArr" class="list-group-item">
+                            {{pass.fullname}}
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+            <app-passenger-card
+            (emitcheckingflag)="onRemoveFlag($event)"
+            [passobj]="pass"
+            *ngFor="let pass of PassArr">
+
+            </app-passenger-card>
+        </div>
+    </div>
+</div>
